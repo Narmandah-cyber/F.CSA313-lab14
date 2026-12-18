@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests_pw/login.spec.ts:20:5 › self-healing локатор (AI) — demo-v1.html (10.1s)
+
+
+  1) [chromium] › tests_pw/login.spec.ts:20:5 › self-healing локатор (AI) — demo-v1.html ───────────
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('form.auth-form button[type="submit"]')
+
+
+      20 | test(`self-healing локатор (AI) — ${DEMO}`, async ({ page }) => {
+      21 |   await page.goto(pageUrl(DEMO));
+    > 22 |   await page.locator('form.auth-form button[type="submit"]').click();
+         |                                                              ^
+      23 | });
+      24 |
+      25 | // Ажил 3: семантик локатор — хэрэглэгчийн харах үүрэг (button) ба нэр (Нэвтрэх)
+        at /Users/narmandah/Uni/F.CSA313-lab14/tests_pw/login.spec.ts:22:62
+
+    Error Context: test-results/login-self-healing-локатор-AI-—-demo-v1-html-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/login-self-healing-локатор-AI-—-demo-v1-html-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/login-self-healing-локатор-AI-—-demo-v1-html-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests_pw/login.spec.ts:20:5 › self-healing локатор (AI) — demo-v1.html ────────────

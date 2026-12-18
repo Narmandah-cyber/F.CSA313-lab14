@@ -141,3 +141,27 @@ $ pytest tests_ai_code_only/ -v ->  17 passed                 (results/pytest-ai
 `@test.com`-оор төгссөн тул» гэж кодоос уншсан. Харин спецификацийг өгөхөд ижил AI 11 улаан
 тестээр 3 зөрүүг илрүүлсэн. Лекц 14-ийн санаа яг батлагдлаа: AI юуг «үнэн» гэж үзэх нь
 түүнд өгсөн оролтоос (oracle) бүрэн хамаардаг.
+
+## Ажил 3 — Self-healing ба семантик локатор (Playwright)
+
+Эх тест `#loginBtn` локатортой. v1 дээр давна (`results/pw-v1.txt`), харин v2 дээр id алга болсон тул
+`TimeoutError … waiting for locator('#loginBtn')` алдаагаар унана (`results/pw-v2-broken.txt`).
+AI (ChatGPT GPT-6.2, `prompts/ajil3.md`) 3 локатор санал болгосон. Тэдгээрийн 1-р нь `getByRole` бөгөөд
+доорх семантик тесттэй яг ижил. Иймд self-healing тестэд AI-ийн **2-р** саналыг ашигласан:
+`form.auth-form button[type="submit"]`.
+
+| Локатор | demo-v1.html | demo-v2.html | Үр дүнгийн файл |
+|---|---|---|---|
+| `#loginBtn` (эх) | ✅ passed | ❌ Timeout | `pw-v1.txt`, `pw-v2-broken.txt` |
+| `form.auth-form button[type="submit"]` (AI healed) | ❌ Timeout | ✅ passed | `pw-v1-healed.txt`, `pw-v2-healed.txt` |
+| `getByRole('button', { name: 'Нэвтрэх' })` (семантик) | ✅ passed | ✅ passed | `pw-semantic-v1.txt`, `pw-semantic-v2.txt` |
+
+**Харьцуулалт.** AI-ийн self-healing засвар v2 дээр тестийг сэргээсэн ч v1 дээр
+`waiting for locator('form.auth-form button[type="submit"]')` алдаагаар унасан. Учир нь засвар
+шинэ DOM-ийн `auth-form` класс дээр тулгуурласан бөгөөд хуучин хуудсанд энэ класс байхгүй.
+Өөрөөр хэлбэл self-healing эвдрэлийг арилгаагүй, зөвхөн тестийг өөр нэг хэрэгжүүлэлтийн
+деталь (CSS класс) руу шилжүүлсэн. Класс дахин солигдвол эвдрэл давтагдана. Харин
+`getByRole` нь хэрэглэгчийн хардаг зүйл болох товчны үүрэг ба «Нэвтрэх» нэр дээр тулгуурладаг тул
+хоёр хувилбар дээр өөрчлөлтгүй давсан. Иймд би локаторыг эхнээсээ семантик байдлаар бичиж,
+self-healing-ийг зөвхөн эвдэрсэн тестийг түр сэргээх туслах арга гэж үзэх нь зөв гэж дүгнэв.
+AI-ийн засварыг хүлээн авахаасаа өмнө хуучин хувилбар дээр ч ажиллуулж шалгах шаардлагатай.

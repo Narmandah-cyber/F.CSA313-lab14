@@ -14,5 +14,16 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI-ийн санал болгосон (self-healing) локатор — ChatGPT GPT-6.2-ийн 2-р санал
+// (prompts/ajil3.md). AI-ийн 1-р санал getByRole нь доорх семантик тесттэй ижил тул
+// харьцуулалт хийхийн тулд шинэ DOM-ийн бүтэц/атрибутад тулгуурласан засварыг сонгосон.
+test(`self-healing локатор (AI) — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.locator('form.auth-form button[type="submit"]').click();
+});
+
+// Ажил 3: семантик локатор — хэрэглэгчийн харах үүрэг (button) ба нэр (Нэвтрэх)
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
