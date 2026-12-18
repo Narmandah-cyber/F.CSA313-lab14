@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /Users/narmandah/Uni/F.CSA313-lab14/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/narmandah/Uni/F.CSA313-lab14
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+tests_ai/test_validators.py::test_is_valid_email_valid[a@b.co] PASSED    [  2%]
+tests_ai/test_validators.py::test_is_valid_email_valid[user.name+tag@example.org] PASSED [  5%]
+tests_ai/test_validators.py::test_is_valid_email_valid[x@sub.domain.mn] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email_valid[u@a.b] PASSED     [ 11%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[] PASSED [ 14%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[plainaddress] PASSED [ 17%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[a@@b.com] PASSED [ 20%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[a@b@c.com] PASSED [ 22%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@] PASSED [ 25%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@localhost] PASSED [ 28%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@testcom] PASSED [ 31%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@] PASSED [ 34%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@domain.com] PASSED [ 37%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@b.co] PASSED [ 40%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@test.com] PASSED [ 42%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[ADMIN@TEST.COM] PASSED [ 45%]
+tests_ai/test_validators.py::test_is_valid_email_subdomain_of_test_com_ambiguous[user@sub.test.com] PASSED [ 48%]
+tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[None] PASSED [ 51%]
+tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[123] PASSED [ 54%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[] PASSED [ 57%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[a] PASSED [ 60%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[1] PASSED [ 62%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[1234567] PASSED [ 65%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[abcdefg] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[a1b2c3d] PASSED [ 71%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[aaaaaaaa] PASSED [ 74%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[12345678] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[        ] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[!@#$%^&*] PASSED [ 82%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[abcdefg1] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[1abcdefg] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[Pass1234] PASSED [ 91%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[P@ssw0rd!] PASSED [ 94%]
+tests_ai/test_validators.py::test_password_strength_invalid_type_error_path[None] PASSED [ 97%]
+tests_ai/test_validators.py::test_password_strength_invalid_type_error_path[12345678] PASSED [100%]
+
+============================== 35 passed in 0.02s ==============================

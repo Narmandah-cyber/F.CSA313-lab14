@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /Users/narmandah/Uni/F.CSA313-lab14/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/narmandah/Uni/F.CSA313-lab14
+configfile: pyproject.toml
+collecting ... collected 36 items
+
+tests_ai/test_validators.py::test_is_valid_email_valid[a@b.co] PASSED    [  2%]
+tests_ai/test_validators.py::test_is_valid_email_valid[user.name+tag@example.org] PASSED [  5%]
+tests_ai/test_validators.py::test_is_valid_email_valid[x@sub.domain.mn] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email_valid[u@a.b] PASSED     [ 11%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[] PASSED [ 13%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[plainaddress] PASSED [ 16%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[a@@b.com] PASSED [ 19%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[a@b@c.com] PASSED [ 22%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@] PASSED [ 25%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@localhost] PASSED [ 27%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@testcom] PASSED [ 30%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@] PASSED [ 33%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@domain.com] PASSED [ 36%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[@b.co] PASSED [ 38%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[user@test.com] PASSED [ 41%]
+tests_ai/test_validators.py::test_is_valid_email_invalid_per_spec[ADMIN@TEST.COM] PASSED [ 44%]
+tests_ai/test_validators.py::test_is_valid_email_subdomain_of_test_com_ambiguous[user@sub.test.com] FAILED [ 47%]
+tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[None] PASSED [ 50%]
+tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[123] PASSED [ 52%]
+tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[bad_input2] FAILED [ 55%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[] PASSED [ 58%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[a] PASSED [ 61%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[1] PASSED [ 63%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[1234567] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[abcdefg] PASSED [ 69%]
+tests_ai/test_validators.py::test_password_strength_weak_boundary[a1b2c3d] PASSED [ 72%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[aaaaaaaa] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[12345678] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[        ] PASSED [ 80%]
+tests_ai/test_validators.py::test_password_strength_medium_boundary[!@#$%^&*] PASSED [ 83%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[abcdefg1] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[1abcdefg] PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[Pass1234] PASSED [ 91%]
+tests_ai/test_validators.py::test_password_strength_strong_boundary[P@ssw0rd!] PASSED [ 94%]
+tests_ai/test_validators.py::test_password_strength_invalid_type_error_path[None] PASSED [ 97%]
+tests_ai/test_validators.py::test_password_strength_invalid_type_error_path[12345678] PASSED [100%]
+
+=================================== FAILURES ===================================
+____ test_is_valid_email_subdomain_of_test_com_ambiguous[user@sub.test.com] ____
+
+email = 'user@sub.test.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@sub.test.com",  # Спецификаци тодорхойгүй: дэд домэйны дүрэм тодорхойгүй
+        ],
+    )
+    def test_is_valid_email_subdomain_of_test_com_ambiguous(email):
+>       assert validators.is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x1096e94e0>('user@sub.test.com')
+E        +    where <function is_valid_email at 0x1096e94e0> = validators.is_valid_email
+
+tests_ai/test_validators.py:59: AssertionError
+____________ test_is_valid_email_non_string_error_path[bad_input2] _____________
+
+bad_input = ['a@b.com']
+
+    @pytest.mark.parametrize("bad_input", [None, 123, ["a@b.com"]])
+    def test_is_valid_email_non_string_error_path(bad_input):
+        # Спецификаци тодорхойгүй: TypeError гаргах уу эсвэл False буцаах уу?
+>       with pytest.raises((TypeError, AttributeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (TypeError, AttributeError)
+
+tests_ai/test_validators.py:65: Failed
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_is_valid_email_subdomain_of_test_com_ambiguous[user@sub.test.com]
+FAILED tests_ai/test_validators.py::test_is_valid_email_non_string_error_path[bad_input2]
+========================= 2 failed, 34 passed in 0.02s =========================

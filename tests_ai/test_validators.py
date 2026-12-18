@@ -56,10 +56,14 @@ def test_is_valid_email_invalid_per_spec(email):
     ],
 )
 def test_is_valid_email_subdomain_of_test_com_ambiguous(email):
-    assert validators.is_valid_email(email) is False
+    # ЗАСВАР (Ажил 2c): спецификаци «test.com домэйныг» гэж яг тэр домэйныг нэрлэсэн тул
+    # sub.test.com-ийг өөр домэйн гэж тайлбарлав (README, Ажил 2-ын хүснэгт) -> True.
+    assert validators.is_valid_email(email) is True
 
 
-@pytest.mark.parametrize("bad_input", [None, 123, ["a@b.com"]])
+# ЗАСВАР (Ажил 2c): ["a@b.com"] (жагсаалт) хасав — спецификаци оролтыг и-мэйлийн мөр гэж
+# тодорхойлсон, жагсаалтад exception шидэх гэрээ байхгүй; AI-ийн зохиосон хүлээлт (тестийн алдаа).
+@pytest.mark.parametrize("bad_input", [None, 123])
 def test_is_valid_email_non_string_error_path(bad_input):
     # Спецификаци тодорхойгүй: TypeError гаргах уу эсвэл False буцаах уу?
     with pytest.raises((TypeError, AttributeError)):
