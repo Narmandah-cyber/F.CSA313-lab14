@@ -18,6 +18,8 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
 // (prompts/ajil3.md). AI-ийн 1-р санал getByRole нь доорх семантик тесттэй ижил тул
 // харьцуулалт хийхийн тулд шинэ DOM-ийн бүтэц/атрибутад тулгуурласан засварыг сонгосон.
 test(`self-healing локатор (AI) — ${DEMO}`, async ({ page }) => {
+  // v1 дээр auth-form класс байхгүй тул унах нь хүлээгдэж буй үр дүн (results/pw-v1-healed.txt)
+  test.fail(DEMO !== 'demo-v2.html', 'AI-ийн засвар зөвхөн v2-ийн DOM-д тааруулагдсан');
   await page.goto(pageUrl(DEMO));
   await page.locator('form.auth-form button[type="submit"]').click();
 });
