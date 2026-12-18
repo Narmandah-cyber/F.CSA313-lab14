@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /Users/narmandah/Uni/F.CSA313-lab14/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/narmandah/Uni/F.CSA313-lab14
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@example.com-True] PASSED [  5%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[first.last@domain.org-True] PASSED [ 11%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user+tag@sub.domain.mn-True] PASSED [ 17%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[invalid-email.com-False] PASSED [ 23%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[-False] PASSED [ 29%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[user@test.com-False] PASSED [ 35%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[admin.test@test.com-False] PASSED [ 41%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[@test.com-False] PASSED [ 47%]
+tests_ai_code_only/test_validators.py::test_password_strength[-weak] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc123-weak] PASSED [ 58%]
+tests_ai_code_only/test_validators.py::test_password_strength[Abc123!-weak] PASSED [ 64%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 70%]
+tests_ai_code_only/test_validators.py::test_password_strength[12345678-medium] PASSED [ 76%]
+tests_ai_code_only/test_validators.py::test_password_strength[!@#$%^&*()-medium] PASSED [ 82%]
+tests_ai_code_only/test_validators.py::test_password_strength[secret12-strong] PASSED [ 88%]
+tests_ai_code_only/test_validators.py::test_password_strength[Passw0rd!-strong] PASSED [ 94%]
+tests_ai_code_only/test_validators.py::test_password_strength[a1b2c3d4e5-strong] PASSED [100%]
+
+============================== 17 passed in 0.01s ==============================
